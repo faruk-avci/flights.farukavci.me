@@ -8,17 +8,5 @@
     "aircraft_type": "7M8",
     "seat": "13C",
     "airline": "AJet"
-  },
-  {
-    "id": "sample1",
-    "date": "2026-10-12",
-    "airline": "Turkish Airlines",
-    "flight_number": "TK1979",
-    "origin": "IST",
-    "destination": "LHR",
-    "aircraft_type": "Airbus A321neo",
-    "registration": "TC-LSA",
-    "seat": "14A",
-    "notes": "Sample flight. Delete me from /admin."
   }
 ]
