@@ -1,5 +1,15 @@
 [
   {
+    "id": "mx0lu822",
+    "date": "2026-11-18",
+    "flight_number": "VF3006",
+    "origin": "SAW",
+    "destination": "ESB",
+    "aircraft_type": "7M8",
+    "seat": "13C",
+    "airline": "AJet"
+  },
+  {
     "id": "sample1",
     "date": "2026-10-12",
     "airline": "Turkish Airlines",
