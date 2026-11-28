@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Flights Admin</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header wrap admin-header">
+    <div>
+      <h1>Admin</h1>
+      <p><a href="/">← View site</a></p>
+    </div>
+    <button class="btn" id="settings-btn" type="button">GitHub settings</button>
+  </header>
+
+  <main class="wrap admin">
+    <p class="status" id="status" hidden></p>
+
+    <form class="panel" id="settings" hidden>
+      <h2>Connect to GitHub</h2>
+      <p class="hint">Changes are saved as commits to your repo, and Cloudflare redeploys automatically.
+        The token stays in this browser only.</p>
+      <div class="fields">
+        <label>GitHub username<input name="owner" required></label>
+        <label>Repository<input name="repo" required placeholder="flights.farukavci.me"></label>
+        <label>Branch<input name="branch" required value="main"></label>
+        <label class="wide">Token
+          <input name="token" type="password" required placeholder="github_pat_…">
+          <small>Create a fine-grained token at github.com/settings/personal-access-tokens.
+            Give it access to this repo only, with <b>Contents: Read and write</b>.</small>
+        </label>
+      </div>
+      <div class="actions"><button class="btn primary">Save &amp; connect</button></div>
+    </form>
+
+    <div id="editor" hidden>
+      <form class="panel" id="flight-form">
+        <h2 id="form-title">Add a flight</h2>
+        <div class="fields">
+          <label>Date<input name="date" type="date" required></label>
+          <label>Airline
+            <span class="airline-pick">
+              <span class="swatch" id="airline-swatch"></span>
+              <select name="airline_select" id="airline-select"></select>
+            </span>
+          </label>
+          <label id="airline-other" hidden>Airline name<input name="airline_other" placeholder="Other airline"></label>
+          <label>Flight number<input name="flight_number" placeholder="TK1979"></label>
+          <label>From<input name="origin" required placeholder="IST"></label>
+          <label>To<input name="destination" required placeholder="LHR"></label>
+          <label>Aircraft<input name="aircraft_type" list="aircraft" placeholder="Airbus A321neo"></label>
+          <label>Tail number<input name="registration" placeholder="TC-LSA"></label>
+          <label>Seat<input name="seat" placeholder="14A"></label>
+          <label class="wide">Notes<textarea name="notes" rows="3"></textarea></label>
+          <label class="wide">Photo
+            <input name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+          </label>
+          <div class="wide photo-preview" id="preview" hidden>
+            <img alt="Photo preview">
+            <label class="inline" id="remove-photo-label" hidden><input type="checkbox" name="remove_photo"> Remove photo</label>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="save-btn">Add flight</button>
+          <button class="btn" type="button" id="cancel-btn" hidden>Cancel edit</button>
+        </div>
+      </form>
+
+      <section class="panel">
+        <h2>Flights <span class="count" id="count"></span></h2>
+        <div class="list" id="list"></div>
+      </section>
+    </div>
+
+    <datalist id="aircraft"></datalist>
+  </main>
+
+  <script src="/airlines.js"></script>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
