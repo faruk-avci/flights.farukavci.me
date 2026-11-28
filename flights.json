@@ -5,6 +5,8 @@
     "flight_number": "VF3006",
     "origin": "SAW",
     "destination": "ESB",
+    "dep_time": "18:10",
+    "arr_time": "19:05",
     "aircraft_type": "7M8",
     "seat": "13C",
     "airline": "AJet",
