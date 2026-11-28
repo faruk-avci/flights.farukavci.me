@@ -107,6 +107,9 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 
 .route { display: flex; align-items: center; gap: 14px; margin: 10px 0 18px; }
 .code { font: 700 34px/1 var(--mono); letter-spacing: 0.02em; }
+.end { display: flex; flex-direction: column; gap: 6px; }
+.end.arrive { align-items: flex-end; }
+.time { font: 600 15px/1 var(--mono); color: var(--muted); }
 .route .line {
   flex: 1;
   height: 1px;
@@ -208,3 +211,6 @@ label.inline input { width: auto; }
 }
 .airline-pick { display: flex; align-items: center; gap: 8px; }
 .swatch { width: 22px; height: 22px; flex: none; border-radius: 6px; border: 1px solid var(--border); }
+.route { align-items: flex-start; }
+.route .line { margin-top: 17px; }
+@media (max-width: 640px) { .route .line { margin-top: 14px; } }

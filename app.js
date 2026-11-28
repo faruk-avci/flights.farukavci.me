@@ -29,9 +29,15 @@ function ticket(f) {
         <span class="flight-no">${esc(f.flight_number)}</span>
       </div>
       <div class="route">
-        <span class="code">${esc(f.origin)}</span>
+        <div class="end">
+          <span class="code">${esc(f.origin)}</span>
+          ${f.dep_time ? `<span class="time">${esc(f.dep_time)}</span>` : ''}
+        </div>
         <span class="line"></span>
-        <span class="code">${esc(f.destination)}</span>
+        <div class="end arrive">
+          <span class="code">${esc(f.destination)}</span>
+          ${f.arr_time ? `<span class="time">${esc(f.arr_time)}</span>` : ''}
+        </div>
       </div>
       <dl class="fields-row">
         ${fields.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}

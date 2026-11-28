@@ -9,8 +9,9 @@ const statusEl = $('status');
 const preview = $('preview');
 
 // Form fields saved as-is; the airline comes from the dropdown (see getAirline/setAirline).
-const FIELDS = ['date', 'flight_number', 'origin', 'destination', 'aircraft_type', 'registration', 'seat', 'notes'];
+const FIELDS = ['date', 'flight_number', 'origin', 'destination', 'dep_time', 'arr_time', 'aircraft_type', 'registration', 'seat', 'notes'];
 const OTHER = '__other__';
+const NO_ACCESS = 'Your token has no access to this repo. On GitHub, give it this repository and set "Contents" to "Read and write".';
 const UPPERCASE = new Set(['flight_number', 'origin', 'destination', 'registration', 'seat']);
 const SETTINGS_KEY = 'flightsAdminSettings';
 
@@ -161,7 +162,7 @@ function renderList() {
         <div class="thumb" style="border-left: 4px solid ${airlineColor(f.airline)}">${f.photo ? `<img src="/${esc(f.photo)}" alt="" loading="lazy" onerror="this.remove()">` : '✈'}</div>
         <div class="row-main">
           <b>${esc(f.origin)} → ${esc(f.destination)}</b>
-          <span>${[f.date, f.airline, f.flight_number, f.aircraft_type, f.registration].filter(Boolean).map(esc).join(' · ')}</span>
+          <span>${[f.date, f.dep_time, f.airline, f.flight_number, f.aircraft_type, f.registration].filter(Boolean).map(esc).join(' · ')}</span>
         </div>
         <div class="row-actions">
           <button class="btn" type="button" data-edit="${esc(f.id)}">Edit</button>
@@ -204,6 +205,7 @@ async function withBusy(button, task) {
     await task();
   } catch (err) {
     if (err.status === 401) showStatus('GitHub rejected the token. Check your settings.', 'error');
+    else if (err.status === 403) showStatus(NO_ACCESS, 'error');
     else if (err.status === 409) showStatus('The file changed on GitHub. Reload the page and try again.', 'error');
     else showStatus(err.message, 'error');
   } finally {
@@ -305,7 +307,7 @@ async function start() {
     await loadFlights();
   } catch (err) {
     showStatus(
-      err.status === 401 ? 'GitHub rejected the token.' : err.status === 404 ? 'Repo or flights.json not found. Check the username, repo and branch.' : err.message,
+      err.status === 401 ? 'GitHub rejected the token.' : err.status === 403 ? NO_ACCESS : err.status === 404 ? 'Repo or flights.json not found. Check the username, repo and branch.' : err.message,
       'error',
     );
     return showSettings();
